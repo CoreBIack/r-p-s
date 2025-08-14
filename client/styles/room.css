@@ -1,0 +1,9 @@
+.js-player-move{
+  background-color: black;
+  color: white;
+  display: inline-block;
+  padding: 2px;
+}
+#js-moves-pad{
+  margin-bottom: 10px;
+}

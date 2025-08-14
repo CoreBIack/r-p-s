@@ -1,0 +1,34 @@
+
+
+body{
+  background-color: aqua;
+}
+
+button{
+  width: 60%;
+  height: 10%;
+  border: none;
+  background-color: rgba(0, 0, 255, 0.3);
+  border-radius: 8px;
+  color: white;
+  font-family: "customFont";
+  font-size: 5vh;
+}
+
+.js-room-id{
+  width: 60%;
+  height: 6%;
+  border: none;
+  background-color:rgba(160, 0, 255, 0.2) ;
+  border-radius: 8px;
+  color: white;
+}
+
+.start-screen{
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  gap: 10px;
+}
