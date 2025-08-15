@@ -4,10 +4,18 @@ const welcomeMessage = document.querySelector(".js-welcome-message")
 welcomeMessage.textContent = `Welcome to room: ${roomId}`
 
 const socket = io()
-socket.emit("join-room", roomId)
+socket.emit("join-room", roomId, (role)=>{
+  console.log(role)
+  if(role === "Full"){
+    window.location.href = "/"
+    alert("Room if full")
+    return
+  }
+  const playerRole = role
+})
 
 const activePlayers = document.getElementById("js-active-players")
-const playersStatus = document.querySelector(".js-player-count")
+const playersStatus = document.querySelector(".js-players-status")
 
 socket.on("update-count",(count)=>{
   activePlayers.textContent = count

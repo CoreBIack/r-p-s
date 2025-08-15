@@ -11,15 +11,27 @@ app.use(express.static(path.join(__dirname, "../client")))
 io.on("connection", socket =>{
   console.log(socket.id)
   
-  socket.on("join-room", (roomId)=>{
+  socket.on("join-room", (roomId, callback)=>{
+    
     socket.data.roomId = roomId
+    let role = ""
     if (!activeRooms[roomId]) {
       activeRooms[roomId] = { playerCount: 1 };
+      role = "Host"
     } else {
-      activeRooms[roomId].playerCount++;
+      console.log(activeRooms[roomId].playerCount)
+      if(activeRooms[roomId].playerCount >= 2){
+        role = "Full"
+        return callback(role)
+      }else{
+        role = "Guest"
+        activeRooms[roomId].playerCount++
+      }
     }
     socket.join(roomId);
     io.to(roomId).emit("update-count", activeRooms[roomId].playerCount)
+    console.log(role)
+    callback(role)
   })
   socket.on("disconnecting", ()=>{
     socket.rooms.forEach((roomId)=>{
@@ -45,11 +57,7 @@ io.on("connection", socket =>{
 })
 
 app.get("/room-guest/:roomId", (req,res)=>{  
-  if(activeRooms[req.params.roomId] && activeRooms[req.params.roomId].playerCount <= 2){
-    res.sendFile(path.resolve(__dirname, "../client/room.html"))
-  } else {
-    res.end("Room unavailiable")
-  }
+  res.sendFile(path.resolve(__dirname, "../client/room.html"))
 })
 
 app.get("/room-host/:roomId", (req,res)=>{
