@@ -12,6 +12,7 @@ io.on("connection", socket =>{
   console.log(socket.id)
   
   socket.on("join-room", (roomId)=>{
+    socket.data.roomId = roomId
     if (!activeRooms[roomId]) {
       activeRooms[roomId] = { playerCount: 1 };
     } else {
@@ -35,12 +36,11 @@ io.on("connection", socket =>{
       }
     })  
   })
-  socket.on("chat message", (data)=>{
-    console.log(data)
-    io.to(data.roomId).emit("chat message", data.message)
+  socket.on("chat message", (msg)=>{
+    io.to(socket.data.roomId).emit("chat message", msg)
   })
-  socket.on("status-message",(data)=>{
-    io.to(data.roomId).emit("status-message", data)
+  socket.on("status-message",(status)=>{
+    io.to(socket.data.roomId).emit("status-message", status)
   })
 })
 
