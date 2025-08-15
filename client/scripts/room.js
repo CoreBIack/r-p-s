@@ -1,19 +1,22 @@
 const roomId = window.location.pathname.split("/")[2]
 
-document.querySelector(".js-welcome-message").innerHTML = `Welcome to room: ${roomId}`
+const welcomeMessage = document.querySelector(".js-welcome-message")
+welcomeMessage.textContent = `Welcome to room: ${roomId}`
 
 const socket = io()
-
 socket.emit("join-room", roomId)
 
+const activePlayers = document.getElementById("js-active-players")
+const playersStatus = document.querySelector(".js-player-count")
+
 socket.on("update-count",(count)=>{
-  document.getElementById("active-players").innerHTML = count
+  activePlayers.textContent = count
   if(count < 2){
-    document.querySelector(".js-player-count").innerHTML = `Waiting for an opponent...`
+    playersStatus.textContent = `Waiting for an opponent...`
   } else {
-    document.querySelector(".js-player-count").innerHTML = `Players are ready, game is starting`
+    playersStatus.textContent = `Players are ready, game is starting`
     setTimeout(()=>{
-      document.querySelector(".js-player-count").innerHTML = ""
+      playersStatus.textContent = ""
     }, 3000)
   }
 })
@@ -35,8 +38,8 @@ socket.on("chat message", (msg)=>{
   console.log(li)
   chatlog.appendChild(li)
 })
-let room_host_move = null
-let room_guest_move = null
+let roomHostMove = null
+let roomGuestMove = null
 document.querySelectorAll(".js-move-button").forEach((button)=>{
   button.addEventListener("click", ()=>{
     
@@ -55,12 +58,12 @@ let score = {
 socket.on("status-message", (data) =>{
   document.getElementById(`js-${data.identity}-move`).innerHTML = `${data.identity} made its move`
   if(data.identity === "room-host"){
-    room_host_move = data.move
+    roomHostMove = data.move
   } else if(data.identity === "room-guest") {
-    room_guest_move = data.move
+    roomGuestMove = data.move
   }
-  if(room_guest_move && room_host_move){
-    const result = playGame(room_host_move, room_guest_move)
+  if(roomGuestMove && roomHostMove){
+    const result = playGame(roomHostMove, roomGuestMove)
     if (result === "Tie"){
       score.tie++
     } else if(result === "Host"){
@@ -69,8 +72,8 @@ socket.on("status-message", (data) =>{
       score.guest++
     }
 
-    room_guest_move = null
-    room_host_move = null
+    roomGuestMove = null
+    roomHostMove = null
     document.querySelectorAll(".js-player-move").forEach((div)=>{
       div.innerHTML = "Waiting for next move"
     })
@@ -79,21 +82,21 @@ socket.on("status-message", (data) =>{
 
 })
 
-function playGame(room_host_move, room_guest_move){
-  if(room_host_move === room_guest_move){
+function playGame(roomHostMove, roomGuestMove){
+  if(roomHostMove === roomGuestMove){
     return "Tie"
   } else {
-    if(room_host_move === "Rock" && room_guest_move === "Scissors"){
+    if(roomHostMove === "Rock" && roomGuestMove === "Scissors"){
       return "Host"
-    } else if (room_host_move === "Rock" && room_guest_move === "Paper"){
+    } else if (roomHostMove === "Rock" && roomGuestMove === "Paper"){
       return "Guest"
-    } else if (room_host_move === "Paper" && room_guest_move === "Rock"){
+    } else if (roomHostMove === "Paper" && roomGuestMove === "Rock"){
       return "Host"
-    }else if (room_host_move === "Paper" && room_guest_move === "Scissors"){
+    }else if (roomHostMove === "Paper" && roomGuestMove === "Scissors"){
       return "Guest"
-    }else if (room_host_move === "Scissors" && room_guest_move === "Rock"){
+    }else if (roomHostMove === "Scissors" && roomGuestMove === "Rock"){
       return "Guest"
-    }else if (room_host_move === "Scissors" && room_guest_move === "Paper"){
+    }else if (roomHostMove === "Scissors" && roomGuestMove === "Paper"){
       return "Host"
     }
   }
