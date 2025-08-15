@@ -25,7 +25,7 @@ const chatlog = document.getElementById("js-chatlog")
 form.addEventListener("submit", (event)=>{
   event.preventDefault()
     if(messageBox.value){
-      socket.emit("chat message", messageBox.value)
+      socket.emit("chat message",{message: messageBox.value, roomId})
       messageBox.value = "" 
     }
 })
@@ -41,9 +41,9 @@ document.querySelectorAll(".js-move-button").forEach((button)=>{
   button.addEventListener("click", ()=>{
     
     if (window.location.pathname.split("/")[1] === "room-host"){
-      socket.emit("status-message", {identity:"room-host", move: button.dataset.move})
+      socket.emit("status-message", {identity:"room-host", move: button.dataset.move, roomId})
     } else if(window.location.pathname.split("/")[1] === "room-guest") {
-      socket.emit("status-message", {identity:"room-guest", move: button.dataset.move})
+      socket.emit("status-message", {identity:"room-guest", move: button.dataset.move, roomId})
     }
   })
 })

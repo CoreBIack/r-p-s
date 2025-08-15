@@ -35,11 +35,12 @@ io.on("connection", socket =>{
       }
     })  
   })
-  socket.on("chat message", (msg)=>{
-    io.emit("chat message", msg)
+  socket.on("chat message", (data)=>{
+    console.log(data)
+    io.to(data.roomId).emit("chat message", data.message)
   })
   socket.on("status-message",(data)=>{
-    io.emit("status-message", data)
+    io.to(data.roomId).emit("status-message", data)
   })
 })
 
