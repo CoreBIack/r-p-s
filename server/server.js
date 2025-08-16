@@ -30,7 +30,6 @@ io.on("connection", socket =>{
     }
     socket.join(roomId);
     io.to(roomId).emit("update-count", activeRooms[roomId].playerCount)
-    console.log(role)
     callback(role)
   })
   socket.on("disconnecting", ()=>{
@@ -57,13 +56,21 @@ io.on("connection", socket =>{
 })
 
 app.get("/room-guest/:roomId", (req,res)=>{  
-  res.sendFile(path.resolve(__dirname, "../client/room.html"))
+  const roomId = req.params.roomId
+  if (activeRooms[roomId])
+  {
+    res.sendFile(path.resolve(__dirname, "../client/room.html"))
+  }else{
+    res.end("room unavalible")
+  }
 })
 
 app.get("/room-host/:roomId", (req,res)=>{
+  
   res.sendFile(path.resolve(__dirname, "../client/room.html"))
 })
 
 server.listen(5000, ()=>{
+  
   console.log("server is listening on port 5000...")
 })
