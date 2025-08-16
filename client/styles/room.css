@@ -1,9 +1,117 @@
-.js-player-move{
-  background-color: black;
-  color: white;
-  display: inline-block;
-  padding: 2px;
+/* Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
 }
-#js-moves-pad{
-  margin-bottom: 10px;
+
+body {
+  background: linear-gradient(135deg, #1d2b64, #f8cdda);
+  color: #fff;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 1rem;
+}
+
+h1 {
+  margin-bottom: 0.5rem;
+}
+
+#js-active-players,
+.js-players-status {
+  margin: 0.5rem 0;
+  font-size: 1.1rem;
+}
+
+#js-moves-pad {
+  margin: 1.5rem 0;
+  display: flex;
+  gap: 1rem;
+}
+
+.js-move-button {
+  padding: 0.8rem 1.2rem;
+  border: none;
+  border-radius: 0.5rem;
+  background: #4facfe;
+  color: white;
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.js-move-button:hover {
+  background: #00c6ff;
+  transform: scale(1.05);
+}
+
+.js-player-move {
+  margin: 0.3rem 0;
+  padding: 0.5rem;
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 0.5rem;
+  text-align: center;
+  width: 200px;
+}
+
+#js-scoreboard {
+  margin: 1rem 0;
+  font-weight: bold;
+  background: rgba(0, 0, 0, 0.3);
+  padding: 0.6rem 1rem;
+  border-radius: 0.5rem;
+}
+
+#js-chatlog {
+  list-style: none;
+  width: 100%;
+  max-width: 400px;
+  height: 150px;
+  overflow-y: auto;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 0.5rem;
+  padding: 0.5rem;
+  margin-top: 1rem;
+}
+
+#js-chatlog li {
+  margin: 0.3rem 0;
+  padding: 0.3rem 0.5rem;
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 0.3rem;
+}
+
+#js-form {
+  margin-top: 0.5rem;
+  display: flex;
+  gap: 0.5rem;
+  max-width: 400px;
+  width: 100%;
+}
+
+#js-message-box {
+  flex: 1;
+  padding: 0.6rem;
+  border-radius: 0.5rem;
+  border: none;
+  outline: none;
+}
+
+#js-send-button {
+  padding: 0.6rem 1rem;
+  border: none;
+  border-radius: 0.5rem;
+  background: #2ed573;
+  color: #fff;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+#js-send-button:hover {
+  background: #1eae60;
 }
